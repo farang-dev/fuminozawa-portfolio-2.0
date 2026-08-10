@@ -317,14 +317,14 @@ export default function GalleryClient({ locale = 'en', description }: { locale?:
         <>
         <div className="min-h-screen bg-black flex flex-col">
             {/* Back link */}
-            <Link href={homeLink} className="fixed top-8 left-8 z-10 p-3 bg-black bg-opacity-70 rounded-full hover:bg-opacity-90 transition-all duration-300">
+            <Link href={homeLink} className="fixed top-4 sm:top-8 left-8 z-10 p-3 bg-black bg-opacity-70 rounded-full hover:bg-opacity-90 transition-all duration-300">
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
             </Link>
 
             {description && (
-                <p className="text-center text-sm text-white/60 max-w-2xl mx-auto mb-5 px-20 sm:px-8 pt-8">
+                <p className="text-left sm:text-center text-sm text-white/60 max-w-2xl mx-auto mb-5 px-4 sm:px-8 pt-20 sm:pt-8">
                     {description}
                 </p>
             )}
