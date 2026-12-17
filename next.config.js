@@ -3,7 +3,7 @@ const nextConfig = {
   // Prismic webhook requirement: allow POST requests
   skipTrailingSlashRedirect: true,
   images: {
-    // unoptimized: true, // Commented out to potentially fix 405 issues on revalidate if related to image processing middleware interference
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

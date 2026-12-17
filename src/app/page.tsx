@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const posts = await getBlogPosts('en-us');
+  const posts = await getBlogPosts('en-us', { excludeAiNews: true });
   const works = await getWorks('en-us');
   const websiteJsonLd = generateWebsiteJSONLD({
     name: 'Fumi Nozawa | Digital Marketer & Developer',

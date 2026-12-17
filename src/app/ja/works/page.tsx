@@ -1,4 +1,5 @@
 import { getBlogPosts } from '@/lib/prismic-blog';
+import { getWorks } from '@/lib/prismic-works';
 import HomeClient from '../../HomeClient';
 import type { Metadata } from 'next';
 import { generateWebsiteJSONLD, generateSEOMetadata, generateCollectionJSONLD, generateBreadcrumbJSONLD } from '@/lib/seo';
@@ -17,7 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WorksPageJa() {
-    const posts = await getBlogPosts('ja-jp');
+    const [posts, works] = await Promise.all([
+        getBlogPosts('ja-jp', { excludeAiNews: true }),
+        getWorks('ja-jp'),
+    ]);
     const websiteJsonLd = generateWebsiteJSONLD({
         name: '野澤眞史 | 制作実績',
         locale: 'ja-jp'
@@ -49,7 +53,7 @@ export default async function WorksPageJa() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
-            <HomeClient initialWritings={posts} initialLocale="ja" initialTab="works" />
+            <HomeClient initialWritings={posts} initialWorks={works} initialLocale="ja" initialTab="works" />
         </>
     );
 }

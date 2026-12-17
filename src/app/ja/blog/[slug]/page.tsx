@@ -23,6 +23,7 @@ export async function generateStaticParams() {
 }
 
 import { redirect, permanentRedirect } from 'next/navigation';
+import DomainRedirect from '@/components/DomainRedirect';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
@@ -73,14 +74,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     });
 }
 
-import { headers } from 'next/headers';
-import { AI_NEWS_DOMAIN, isAiNewsDomain } from '@/lib/locales';
-
 export default async function BlogPostPageJa({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const post = await getBlogPostByUid(slug, 'ja-jp');
-    const headersList = await headers();
-    const host = headersList.get('host');
 
     if (!post) {
         // Check if the post exists in English
@@ -92,17 +88,7 @@ export default async function BlogPostPageJa({ params }: { params: Promise<{ slu
         notFound();
     }
 
-    // Domain Redirection Logic
     const isAiNews = isAiNewsPost(post.tags);
-    const onAiDomain = isAiNewsDomain(host);
-
-    if (isAiNews && !onAiDomain) {
-        // Redirect AI News posts from main domain to subdomain
-        permanentRedirect(`https://${AI_NEWS_DOMAIN}/ja/news/${slug}`);
-    } else if (!isAiNews && onAiDomain) {
-        // Redirect regular posts from subdomain back to main domain
-        permanentRedirect(`https://fumi-nozawa.space/ja/blog/${slug}`);
-    }
 
     // Ensure description is at least 100 characters for JSON-LD
     let description = post.description || `${post.title}を読む - Fumi Nozawaのポートフォリオ。Web開発、デジタルマーケティング、そしてテクノロジーの未来について野澤眞史（Fumi Nozawa）が考察します。`;
@@ -151,6 +137,8 @@ export default async function BlogPostPageJa({ params }: { params: Promise<{ slu
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
+
+            <DomainRedirect isAiNews={isAiNews} slug={slug} locale="ja" />
 
             <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16">

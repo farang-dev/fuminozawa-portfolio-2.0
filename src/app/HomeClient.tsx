@@ -641,23 +641,12 @@ export default function Home({
     },
   ];
 
-  const [writings, setWritings] = useState<BlogPost[]>(initialWritings);
+  const [writings] = useState<BlogPost[]>(initialWritings);
   const [works, setWorks] = useState<WorkItem[]>(initialWorks);
 
   useEffect(() => {
-    const fetchWritings = async () => {
-      try {
-        const fetchLang = language === "ja" ? "ja-jp" : "en-us";
-        const response = await fetch(
-          `/api/blog?lang=${fetchLang}&excludeAiNews=true`,
-        );
-        if (!response.ok) throw new Error("Failed to fetch");
-        const data = await response.json();
-        setWritings(data);
-      } catch (error) {
-        console.error("Error fetching writings:", error);
-      }
-    };
+    if (works.length > 0 || activeTab !== "works") return;
+
     const fetchWorks = async () => {
       try {
         const fetchLang = language === "ja" ? "ja-jp" : "en-us";
@@ -669,9 +658,8 @@ export default function Home({
         console.error("Error fetching works:", error);
       }
     };
-    fetchWritings();
     fetchWorks();
-  }, [language]);
+  }, [language, activeTab, works.length]);
 
   const toggleLanguage = () => {
     const newLang = language === "en" ? "ja" : "en";

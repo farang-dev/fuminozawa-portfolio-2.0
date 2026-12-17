@@ -93,7 +93,11 @@ export async function GET() {
       })
     );
 
-    return NextResponse.json(enriched);
+    return NextResponse.json(enriched, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+      },
+    });
   } catch (error) {
     console.error('Error fetching Instagram media:', error);
     return NextResponse.json({ error: 'Failed to fetch Instagram media' }, { status: 500 });

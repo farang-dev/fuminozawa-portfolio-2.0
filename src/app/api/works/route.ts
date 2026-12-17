@@ -12,7 +12,11 @@ export async function GET(request: Request) {
         const locale: LocaleCode = lang === 'ja' || lang === 'ja-jp' ? 'ja-jp' : 'en-us';
 
         const works = await getWorks(locale);
-        return NextResponse.json(works);
+        return NextResponse.json(works, {
+            headers: {
+                'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800',
+            },
+        });
     } catch (error) {
         console.error('Error fetching works:', error);
         return NextResponse.json({ error: 'Failed to fetch works' }, { status: 500 });

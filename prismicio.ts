@@ -41,10 +41,11 @@ const routes: prismic.ClientConfig['routes'] = [
 export const createClient = (config: prismicNext.CreateClientConfig = {}) => {
     const client = prismic.createClient(repositoryName, {
         routes,
-        fetchOptions:
+        fetchOptions: (
             process.env.NODE_ENV === 'production'
-                ? { next: { revalidate: 3600, tags: ['prismic'] } }
-                : { next: { revalidate: 5 } },
+                ? { cache: 'force-cache', next: { revalidate: false, tags: ['prismic'] } }
+                : { next: { revalidate: 5 } }
+        ) as unknown as prismic.RequestInitLike,
         ...config,
     });
 

@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomeJa() {
-    const posts = await getBlogPosts('ja-jp');
+    const posts = await getBlogPosts('ja-jp', { excludeAiNews: true });
     const works = await getWorks('ja-jp');
     const websiteJsonLd = generateWebsiteJSONLD({
         name: '野澤眞史 | デジタルマーケター & Webエンジニア',

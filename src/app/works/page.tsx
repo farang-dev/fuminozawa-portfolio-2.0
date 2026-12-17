@@ -1,4 +1,5 @@
 import { getBlogPosts } from '@/lib/prismic-blog';
+import { getWorks } from '@/lib/prismic-works';
 import HomeClient from '../HomeClient';
 import type { Metadata } from 'next';
 import { generateWebsiteJSONLD, generateSEOMetadata, generateCollectionJSONLD, generateBreadcrumbJSONLD } from '@/lib/seo';
@@ -17,7 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WorksPage() {
-    const posts = await getBlogPosts('en-us');
+    const [posts, works] = await Promise.all([
+        getBlogPosts('en-us', { excludeAiNews: true }),
+        getWorks('en-us'),
+    ]);
     const websiteJsonLd = generateWebsiteJSONLD({
         name: 'Fumi Nozawa | Works',
         locale: 'en-us'
@@ -49,7 +53,7 @@ export default async function WorksPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
             />
-            <HomeClient initialWritings={posts} initialLocale="en" initialTab="works" />
+            <HomeClient initialWritings={posts} initialWorks={works} initialLocale="en" initialTab="works" />
         </>
     );
 }
